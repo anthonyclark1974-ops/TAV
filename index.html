@@ -41,6 +41,10 @@ a{color:inherit}
 .tabs a:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .tabs a[aria-selected=true]{background:#fff;color:var(--court)}
 .view[hidden]{display:none}
+.sched tr.me td{background:var(--ok);color:var(--okink)}.sched tr.ref td{background:var(--warn);color:var(--warnink)}.sched tr.off td{color:var(--mute)}
+.tag{display:inline-block;font:700 13px Inter,sans-serif;border-radius:999px;padding:2px 10px;white-space:nowrap}.tag.play{background:var(--coral);color:#fff}.tag.ref{background:var(--court);color:#fff}.tag.off{border:1px solid var(--line);color:var(--mute)}
+.teams{margin:0;padding-left:1.4em}.teams li{margin:2px 0}.teams li.me{font-weight:700;color:var(--teal)}
+.weekend{display:block;text-decoration:none;background:var(--coral);color:#fff;border-radius:16px;padding:16px 20px;margin-bottom:22px}.weekend .big{font-size:30px}.weekend small{font-size:15px;opacity:.95}
 .pass{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);background:#fff;color:#142326;border-radius:18px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.18);margin-bottom:22px}
 .pass .main{padding:22px 24px}
 .pass .stub{background:var(--coral);color:#fff;padding:22px 24px;display:flex;flex-direction:column;justify-content:center;border-left:3px dashed rgba(255,255,255,.7)}
@@ -121,6 +125,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <main>
 <section class="view band" id="v-overview" role="tabpanel">
   <div class="wrap">
+    <div id="weekend"></div>
     <div id="next"></div>
     <h2>The season</h2>
     <div class="strip" id="strip"></div>
@@ -192,6 +197,17 @@ const T=[
  flags:[],
  notes:["USA Volleyball hasn't posted the venue yet. The Minneapolis Convention Center is the likely site because USA Volleyball uses it for its Minneapolis events and it's a few blocks from the hotel."]}
 ];
+/* local one-day events (extra pages) */
+const EX=[
+{id:"sleigh",short:"Sleigh Ride",sub:"Dec 12",name:"Santa's Sleigh Ride, 17-18 & Under",host:"V-Star Volleyball",date:"Sat Dec 12, 2026",start:"2026-12-12T15:00",end:"2026-12-12T23:59",
+ venue:{name:"Children's Health StarCenter Multisport Northlake",addr:"13850 Chadwick Pkwy, Northlake, TX 76247"},
+ court:"Court 9",pool:"Pool 2",first:"3:00 PM",team:"TAV 18 Blue",
+ link:{label:"Pool assignments (V-Star)",url:"https://results.vstarvolleyball.com/view.php?id=santassleighride&file=17-18%20Pools_assignment.html"},
+ teams:["TAV 18 Blue","TAV Alliance 18 Black","VVC 17","TAV South 17 Blue"],
+ order:[[1,3,2],[2,4,1],[1,4,3],[2,3,1],[3,4,2],[1,2,4]],me:1,
+ other:{pool:"Pool 1",court:"Court 8",teams:["TAV 18 Black","DN 18 Red","TAV Alliance 17 Black"]},
+ notes:["Local, one-day tournament. No hotel or flights.","The schedule lists the site as \u201cStarCenter NL.\u201d This page assumes that means the StarCenter in Northlake, which has 16 volleyball courts. Double-check with the coach before you leave.","Only the 3:00 PM start is posted. Later matches follow back to back, so times depend on how long each match runs."]}
+];
 const DL=[
 ["2026-12-15T14:00","austin","Last day to book, change or cancel for free through ITS (2:00 PM CST)."],
 ["2026-12-28T11:00","nola","Team block deadline (noon ET). Adding the Sunday night is easiest before this."],
@@ -218,7 +234,7 @@ const conf=c=>`<button class="conf" type="button" data-c="${c}" aria-label="Copy
 const next=T.find(t=>new Date(t.end)>now);
 
 /* tabs */
-const tabs=[{id:"overview",label:"Overview"}].concat(T.map(t=>({id:t.id,label:t.short,sub:t.play.split(" – ")[0].replace(/^\w+ /,"")})));
+const tabs=[{id:"overview",label:"Overview"}].concat(EX.map(e=>({id:e.id,label:e.short,sub:e.sub})),T.map(t=>({id:t.id,label:t.short,sub:t.play.split(" – ")[0].replace(/^\w+ /,"")})));
 $("#tabs").innerHTML=tabs.map(t=>`<a href="#${t.id}" role="tab" id="tab-${t.id}" aria-controls="v-${t.id}">${t.label}${t.sub?` <small>${t.sub}</small>`:""}</a>`).join("");
 
 /* overview */
@@ -260,6 +276,34 @@ $("#tripViews").innerHTML=T.map(t=>{
     ${h.policy?`<p class="fine">${h.policy}</p>`:""}
     <div class="btns"><a class="btn pri" href="${map(h.name+", "+h.addr)}">${pin}Google Maps</a></div></div>
   </div></div></section>`}).join("");
+
+/* extra local event views */
+$("#tripViews").insertAdjacentHTML("beforeend",EX.map(e=>{
+ const nm=n=>e.teams[n-1];
+ const rows=e.order.map(([a,b,r],i)=>{const play=a===e.me||b===e.me,ref=r===e.me;
+  const opp=play?nm(a===e.me?b:a):"";
+  const what=play?`<span class="tag play">Play</span> vs ${opp}`:ref?`<span class="tag ref">Ref</span> ${nm(a)} vs ${nm(b)}`:`<span class="tag off">Off</span> ${nm(a)} vs ${nm(b)}`;
+  return `<tr class="${play?"me":ref?"ref":"off"}"><td><b>${i+1}</b>${i===0?` <small>· ${e.first}</small>`:""}</td><td>${nm(a)} vs ${nm(b)}</td><td>${nm(r)}</td><td>${what}</td></tr>`}).join("");
+ const d=days(e.start),past=new Date(e.end)<now,live=new Date(e.start)<=now&&!past;
+ return `<section class="view band" id="v-${e.id}" role="tabpanel" hidden><div class="wrap">
+  <div class="pass"><div class="main"><div class="lbl">${e.host} · Local tournament</div><h3>${e.name}</h3>
+   <div class="route"><span class="code">${e.pool.replace("Pool ","P")}</span><span class="line"></span><span class="code">${e.court.replace("Court ","CT ")}</span></div>
+   <div class="kv"><div><span>Date</span><b>${e.date}</b></div><div><span>First match</span><b>${e.first}</b></div><div><span>Team</span><b>${e.team}</b></div><div><span>Pool / court</span><b>${e.pool} · ${e.court}</b></div></div>
+  </div><div class="stub"><div class="big">${past?"Done":live?"Now":d<=0?"Today":d}</div><small>${past?"Tournament complete":live?"Playing today":d===1?"day to go":"days to go"}</small></div></div>
+  ${e.notes.map(n=>`<div class="note">${n}</div>`).join("")}
+  <h2 style="margin-top:22px">Finley's match order</h2>
+  <p class="fine" style="margin:-6px 0 12px">${e.pool}, ${e.court}. Finley's team plays 3 matches and refs 2.</p>
+  <table class="sched stack"><thead><tr><th>Match</th><th>Teams</th><th>Ref</th><th>For Finley</th></tr></thead><tbody>${rows}</tbody></table>
+  <div class="grid" style="margin-top:22px">
+   <div class="card"><h3>${e.pool} · ${e.court}</h3><ol class="teams">${e.teams.map((t,i)=>`<li class="${i+1===e.me?"me":""}">${t}${i+1===e.me?" (Finley)":""}</li>`).join("")}</ol></div>
+   <div class="card"><h3>Venue</h3><b>${e.venue.name}</b><br><span style="color:var(--mute)">${e.venue.addr}</span>
+    <div class="btns"><a class="btn pri" href="${map(e.venue.name+", "+e.venue.addr)}">${pin}Google Maps</a><a class="btn" href="${dir("Coppell, TX",e.venue.addr)}">${arrow}Directions from home</a></div></div>
+   <div class="card"><h3>Other pool</h3><p style="margin:0 0 6px">${e.other.pool} · ${e.other.court} · ${e.first}</p><ol class="teams">${e.other.teams.map(t=>`<li>${t}</li>`).join("")}</ol></div>
+   <div class="card"><h3>Tournament</h3><p style="margin:0">${e.name}</p><p class="fine" style="margin-top:6px">${e.date}</p>
+    <div class="btns"><a class="btn pri" href="${e.link.url}">${ext}${e.link.label}</a></div></div>
+  </div></div></section>`}).join(""));
+{const up=EX.filter(e=>new Date(e.end)>now&&days(e.start)<=7);
+ $("#weekend").innerHTML=up.map(e=>{const d=days(e.start);return `<a class="weekend" href="#${e.id}"><small>${d<=0?"Today":d===1?"Tomorrow":"In "+d+" days"} · ${e.date}</small><div class="big">${e.name}</div><small>${e.team} · ${e.pool}, ${e.court} · first match ${e.first}</small></a>`}).join("")}
 
 /* routing */
 const ids=tabs.map(t=>t.id);
