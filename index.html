@@ -18,9 +18,9 @@
    COLOUR/TYPE: UNC Tar Heels navy field, white, Carolina blue accent; Barlow Condensed + Inter
    LAYOUT: hero + sticky tabs; Overview tab (countdown, deadlines, packing); one tab per tournament */
 :root{color-scheme:light dark;
---bg:light-dark(#f3f7fb,#0a1424);--card:light-dark(#ffffff,#13223a);--ink:light-dark(#142326,#eef3f2);
---mute:light-dark(#5b6b6d,#9db1b2);--line:light-dark(#d9e4ef,#243650);--teal:light-dark(#13294B,#7BAFD4);
---court:#13294B;--coral:#4B9CD3;--warn:light-dark(#fff1e8,#3a2119);--warnink:light-dark(#8a3416,#ffb59e);--ok:light-dark(#e6f4ee,#14302a);--okink:light-dark(#1d6b4a,#8fdcb8)}
+--bg:light-dark(#EDF5FB,#0F2240);--card:light-dark(#FFFFFF,#13294B);--ink:light-dark(#13294B,#FFFFFF);
+--mute:light-dark(rgba(19,41,75,.72),rgba(255,255,255,.75));--line:light-dark(rgba(75,156,211,.35),rgba(75,156,211,.4));--teal:light-dark(#13294B,#4B9CD3);
+--court:#13294B;--coral:#4B9CD3;--warn:light-dark(rgba(19,41,75,.08),rgba(255,255,255,.1));--warnink:light-dark(#13294B,#FFFFFF);--ok:light-dark(rgba(75,156,211,.16),rgba(75,156,211,.22));--okink:light-dark(#13294B,#FFFFFF)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -41,23 +41,25 @@ a{color:inherit}
 .tabs a:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .tabs a[aria-selected=true]{background:#fff;color:var(--court)}
 .view[hidden]{display:none}
+
+/* Tar Heels accents */.tabs{border-bottom:4px solid #4B9CD3}.hero{border-top:6px solid #4B9CD3}.tabs a[aria-selected=true]{background:#4B9CD3;color:#13294B}.flag{border-left:5px solid #13294B}:root[data-theme=dark] .flag{border-left-color:#4B9CD3}@media(prefers-color-scheme:dark){.flag{border-left-color:#4B9CD3}.tag.ref{background:#FFFFFF;color:#13294B}}.note{border-left:5px solid #4B9CD3}.card{border-top:4px solid #4B9CD3}.stop .big{color:var(--teal)}
 /* Tar Heels: navy text on Carolina blue for contrast */.pass .stub,.weekend,.tag.play,.div{color:#13294B !important}.pass .stub{border-left-color:rgba(255,255,255,.85)}
 .sched tr.me td{background:var(--ok);color:var(--okink)}.sched tr.ref td{background:var(--warn);color:var(--warnink)}.sched tr.off td{color:var(--mute)}
 .tag{display:inline-block;font:700 13px Inter,sans-serif;border-radius:999px;padding:2px 10px;white-space:nowrap}.tag.play{background:var(--coral);color:#fff}.tag.ref{background:var(--court);color:#fff}.tag.off{border:1px solid var(--line);color:var(--mute)}
 .teams{margin:0;padding-left:1.4em}.teams li{margin:2px 0}.teams li.me{font-weight:700;color:var(--teal)}
 .weekend{display:block;text-decoration:none;background:var(--coral);color:#fff;border-radius:16px;padding:16px 20px;margin-bottom:22px}.weekend .big{font-size:30px}.weekend small{font-size:15px;opacity:.95}
-.pass{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);background:#fff;color:#142326;border-radius:18px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.18);margin-bottom:22px}
+.pass{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);background:#fff;color:#13294B;border-radius:18px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.18);margin-bottom:22px}
 .pass .main{padding:22px 24px}
 .pass .stub{background:var(--coral);color:#fff;padding:22px 24px;display:flex;flex-direction:column;justify-content:center;border-left:3px dashed rgba(255,255,255,.7)}
 .stub .big{font-size:clamp(60px,10vw,92px)}
 .stub small{font-size:16px;font-weight:600}
-.pass .lbl{color:#5b6b6d}
+.pass .lbl{color:rgba(19,41,75,.72)}
 .route{display:flex;align-items:center;gap:12px;margin:12px 0}
 .route .code{font-family:"Barlow Condensed";font-size:38px;font-weight:800}
 .route .line{flex:1;height:2px;background:repeating-linear-gradient(90deg,#13294B 0 8px,transparent 8px 14px)}
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px 18px;margin-top:10px}
 .kv span{display:block;font-size:13px;color:var(--mute)}
-.pass .kv span{color:#5b6b6d}
+.pass .kv span{color:rgba(19,41,75,.72)}
 .kv b{font-weight:600}
 .lbl{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -87,12 +89,12 @@ a{color:inherit}
 table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
 th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{font-size:13px;color:var(--mute);font-weight:600}
-.soon{color:light-dark(#1f5f8f,#7BAFD4);font-weight:600}
+.soon{color:var(--teal);font-weight:600}
 .pack{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 20px}
 .pack label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
 .pack input{width:22px;height:22px;accent-color:var(--court)}
 .pack input:checked+span{text-decoration:line-through;color:var(--mute)}
-.sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:rgba(8,20,22,.55);padding:12px}
+.sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:rgba(19,41,75,.6);padding:12px}
 .sheet[hidden]{display:none}
 .sheet .box{background:var(--card);color:var(--ink);width:100%;max-width:520px;border-radius:20px;padding:22px 22px 18px;box-shadow:0 20px 50px rgba(0,0,0,.35);max-height:90vh;overflow:auto}
 .sheet .top{display:flex;gap:14px;align-items:center;margin-bottom:10px}
