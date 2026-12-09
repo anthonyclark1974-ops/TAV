@@ -18,9 +18,9 @@
    COLOUR/TYPE: UNC Tar Heels navy field, white, Carolina blue accent; Barlow Condensed + Inter
    LAYOUT: hero + sticky tabs; Overview tab (countdown, deadlines, packing); one tab per tournament */
 :root{color-scheme:light dark;
---bg:light-dark(#EDF5FB,#0F2240);--card:light-dark(#FFFFFF,#13294B);--ink:light-dark(#13294B,#FFFFFF);
---mute:light-dark(rgba(19,41,75,.72),rgba(255,255,255,.75));--line:light-dark(rgba(75,156,211,.35),rgba(75,156,211,.4));--teal:light-dark(#13294B,#4B9CD3);
---court:#13294B;--coral:#4B9CD3;--warn:light-dark(rgba(19,41,75,.08),rgba(255,255,255,.1));--warnink:light-dark(#13294B,#FFFFFF);--ok:light-dark(rgba(75,156,211,.16),rgba(75,156,211,.22));--okink:light-dark(#13294B,#FFFFFF)}
+--bg:light-dark(#F3F8FB,#0F2240);--card:light-dark(#FFFFFF,#13294B);--ink:light-dark(#13294B,#FFFFFF);
+--mute:light-dark(rgba(19,41,75,.72),#8D9092);--line:light-dark(rgba(141,144,146,.45),rgba(141,144,146,.5));--teal:light-dark(#13294B,#A4CAE1);
+--court:#13294B;--coral:#A4CAE1;--warn:light-dark(rgba(19,41,75,.08),rgba(255,255,255,.1));--warnink:light-dark(#13294B,#FFFFFF);--ok:light-dark(rgba(164,202,225,.4),rgba(164,202,225,.2));--okink:light-dark(#13294B,#FFFFFF)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -42,7 +42,7 @@ a{color:inherit}
 .tabs a[aria-selected=true]{background:#fff;color:var(--court)}
 .view[hidden]{display:none}
 
-/* Tar Heels accents */.tabs{border-bottom:4px solid #4B9CD3}.hero{border-top:6px solid #4B9CD3}.tabs a[aria-selected=true]{background:#4B9CD3;color:#13294B}.flag{border-left:5px solid #13294B}:root[data-theme=dark] .flag{border-left-color:#4B9CD3}@media(prefers-color-scheme:dark){.flag{border-left-color:#4B9CD3}.tag.ref{background:#FFFFFF;color:#13294B}}.note{border-left:5px solid #4B9CD3}.card{border-top:4px solid #4B9CD3}.stop .big{color:var(--teal)}
+/* Tar Heels accents */.tabs{border-bottom:4px solid #A4CAE1}.hero{border-top:6px solid #A4CAE1}.tabs a[aria-selected=true]{background:#A4CAE1;color:#13294B}.flag{border-left:5px solid #13294B}:root[data-theme=dark] .flag{border-left-color:#A4CAE1}@media(prefers-color-scheme:dark){.flag{border-left-color:#A4CAE1}.tag.ref{background:#FFFFFF;color:#13294B}}.note{border-left:5px solid #A4CAE1}.card{border-top:4px solid #A4CAE1}.stop .big{color:var(--teal)}
 /* Tar Heels: navy text on Carolina blue for contrast */.pass .stub,.weekend,.tag.play,.div{color:#13294B !important}.pass .stub{border-left-color:rgba(255,255,255,.85)}
 .sched tr.me td{background:var(--ok);color:var(--okink)}.sched tr.ref td{background:var(--warn);color:var(--warnink)}.sched tr.off td{color:var(--mute)}
 .tag{display:inline-block;font:700 13px Inter,sans-serif;border-radius:999px;padding:2px 10px;white-space:nowrap}.tag.play{background:var(--coral);color:#fff}.tag.ref{background:var(--court);color:#fff}.tag.off{border:1px solid var(--line);color:var(--mute)}
