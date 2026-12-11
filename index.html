@@ -142,6 +142,19 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   </div>
 </section>
 <div id="tripViews"></div>
+<section class="view band" id="v-live" role="tabpanel" hidden><div class="wrap">
+  <h2>Watch TAV 18 Blue live</h2>
+  <div class="grid">
+   <div class="card wide"><h3>Team live stream</h3>
+    <p style="margin:0">Matches are streamed on the team's YouTube channel, <b>TAV 18 Blue</b> (@lawless387). When a match is on, <b>Watch live</b> opens it. Between matches it opens the channel instead.</p>
+    <div class="btns"><a class="btn pri" href="https://www.youtube.com/@lawless387/live" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Watch live</a>
+     <a class="btn" href="https://www.youtube.com/@lawless387/streams" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>Past matches</a>
+     <a class="btn" href="https://www.youtube.com/@lawless387" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>Channel</a></div>
+    <p class="fine">Videos open in the YouTube app or a new tab, not inside this page.</p></div>
+   <div class="card"><h3>Get a heads-up</h3><p style="margin:0">Subscribe to the channel in YouTube and tap the bell, then pick <b>All</b>. You'll get a notification when a stream starts.</p></div>
+   <div class="card"><h3>Missed a match?</h3><p style="margin:0">Finished streams stay on the channel. Tap <b>Past matches</b> to replay them.</p></div>
+  </div>
+</div></section>
 </main>
 
 <footer class="band" style="padding-top:0"><div class="wrap">Flights and hotels come from the confirmations Camille forwarded and Tony's AA trip page. Venues and websites come from the tournament and USA Volleyball sites as of Nov 24, 2026. Check them again when schedules are posted. Tap any confirmation code to copy it.</div></footer>
@@ -243,7 +256,7 @@ const conf=c=>`<button class="conf" type="button" data-c="${c}" aria-label="Copy
 const next=T.find(t=>new Date(t.end)>now);
 
 /* tabs */
-const tabs=[{id:"overview",label:"Overview"}].concat(EX.map(e=>({id:e.id,label:e.short,sub:e.sub})),T.map(t=>({id:t.id,label:t.short,sub:t.play.split(" – ")[0].replace(/^\w+ /,"")})));
+const tabs=[{id:"overview",label:"Overview"}].concat(EX.map(e=>({id:e.id,label:e.short,sub:e.sub})),T.map(t=>({id:t.id,label:t.short,sub:t.play.split(" – ")[0].replace(/^\w+ /,"")}))).concat([{id:"live",label:"Live stream",sub:"YouTube"}]);
 $("#tabs").innerHTML=tabs.map(t=>`<a href="#${t.id}" role="tab" id="tab-${t.id}" aria-controls="v-${t.id}">${t.label}${t.sub?` <small>${t.sub}</small>`:""}</a>`).join("");
 
 /* overview */
