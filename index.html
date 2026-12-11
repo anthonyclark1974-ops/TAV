@@ -209,6 +209,9 @@ const EX=[
  teams:["TAV 18 Blue","TAV Alliance 18 Black","VVC 17","TAV South 17 Blue"],
  order:[[1,3,2],[2,4,1],[1,4,3],[2,3,1],[3,4,2],[1,2,4]],me:1,
  other:{pool:"Pool 1",court:"Court 8",teams:["TAV 18 Black","DN 18 Red","TAV Alliance 17 Black"]},
+ tickets:{opts:[{name:"Weekend pass",when:"Sat Dec 12 + Sun Dec 13",url:"https://scmultisportfb.finnlyconnect.com/registration/activityitemv2/52217"},{name:"One-day ticket",when:"Pick Saturday or Sunday",url:"https://scmultisportfb.finnlyconnect.com/registration/activityitemv2/52216"}],
+  how:"Online tickets are adult admission. Pick the date, tap Next/Register, then Add Tickets. No account needed, just the buyer's first and last name.",
+  fine:["Youth and senior tickets aren't sold online. Buy them at the door.","Good only at StarCenter Northlake on the date bought. No refunds, credits or transfers.","The tournament runs Saturday and Sunday. Our pool plays Saturday, so the weekend pass only pays off if you'll be back for Sunday."]},
  notes:["Local, one-day tournament. No hotel or flights.","\u201cStarCenter NL\u201d on the schedule means the StarCenter in Northlake, confirmed by Coach Ray. This is not the team's usual practice facility.","Only the 3:00 PM start is posted. Later matches follow back to back, so times depend on how long each match runs."]}
 ];
 const DL=[
@@ -233,6 +236,9 @@ const dir=(o,d)=>"https://www.google.com/maps/dir/?api=1&origin="+q(o)+"&destina
 const pin='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
 const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const ext='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>';
+const TIX=k=>!k?"":`<div class="grid" style="margin-top:12px"><div class="card wide"><h3>Spectator tickets</h3><p class="fine" style="margin:0 0 10px">${k.how}</p>
+  ${k.opts.map(o=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-top:1px solid rgba(128,128,128,.2)"><div><b>${o.name}</b><br><span style="color:var(--mute)">${o.when}</span></div><a class="btn pri" href="${o.url}" target="_blank" rel="noopener">${ext}Buy</a></div>`).join("")}
+  <ul class="fine" style="margin:10px 0 0;padding-left:18px">${k.fine.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`;
 const conf=c=>`<button class="conf" type="button" data-c="${c}" aria-label="Copy ${c}">${c}</button>`;
 const next=T.find(t=>new Date(t.end)>now);
 
@@ -294,6 +300,7 @@ $("#tripViews").insertAdjacentHTML("beforeend",EX.map(e=>{
    <div class="kv"><div><span>Date</span><b>${e.date}</b></div><div><span>First match</span><b>${e.first}</b></div><div><span>Team</span><b>${e.team}</b></div><div><span>Pool / court</span><b>${e.pool} · ${e.court}</b></div></div>
   </div><div class="stub"><div class="big">${past?"Done":live?"Now":d<=0?"Today":d}</div><small>${past?"Tournament complete":live?"Playing today":d===1?"day to go":"days to go"}</small></div></div>
   ${e.notes.map(n=>`<div class="note">${n}</div>`).join("")}
+  ${TIX(e.tickets)}
   <h2 style="margin-top:22px">Finley's match order</h2>
   <p class="fine" style="margin:-6px 0 12px">${e.pool}, ${e.court}. Finley's team plays 3 matches and refs 2.</p>
   <table class="sched stack"><thead><tr><th>Match</th><th>Teams</th><th>Ref</th><th>For Finley</th></tr></thead><tbody>${rows}</tbody></table>
