@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#13294B">
@@ -409,6 +410,16 @@ document.addEventListener("click",async e=>{const b=e.target.closest(".conf");if
  let ok=true;try{await navigator.clipboard.writeText(b.dataset.c)}catch(err){ok=false}
  toast.textContent=ok?"Copied "+b.dataset.c:b.dataset.c;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),1800)});
 }
+</script>
+<script>
+/* auto-update (EDITORS: change BUILD to the current date-time on every update, or phones will not refresh): when the app is opened or brought back to the front, check GitHub for a newer version and reload */
+(()=>{const BUILD="20261212193028";let busy=false;
+const check=()=>{if(busy||!navigator.onLine)return;busy=true;
+ fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{
+  const m=t.match(/const BUILD="(\d+)"/);if(m&&m[1]!==BUILD){location.reload()}}).catch(()=>{}).finally(()=>{busy=false})};
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")check()});
+window.addEventListener("pageshow",e=>{if(e.persisted)check()});
+setTimeout(check,1500);setInterval(check,15*60*1000)})();
 </script>
 </body>
 </html>
