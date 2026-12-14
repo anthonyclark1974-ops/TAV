@@ -233,7 +233,7 @@ const T=[
  flags:[],
  notes:["USA Volleyball hasn't posted the venue yet. The Minneapolis Convention Center is the likely site because USA Volleyball uses it for its Minneapolis events and it's a few blocks from the hotel."]}
 ];
-/* local one-day events (extra pages) */
+/* local events (extra pages) */
 const EX=[
 {id:"sleigh",short:"Sleigh Ride",sub:"Dec 12",name:"Santa's Sleigh Ride, 17-18 & Under",host:"V-Star Volleyball",date:"Sat Dec 12, 2026",start:"2026-12-12T15:00",end:"2026-12-12T23:59",
  venue:{name:"StarCenter Northlake (TAV Alliance Winter Academies)",addr:"13850 Chadwick Pkwy, Northlake, TX 76262"},
@@ -245,7 +245,11 @@ const EX=[
  tickets:{opts:[{name:"Weekend pass",when:"Sat Dec 12 + Sun Dec 13",url:"https://scmultisportfb.finnlyconnect.com/registration/activityitemv2/52217"},{name:"One-day ticket",when:"Pick Saturday or Sunday",url:"https://scmultisportfb.finnlyconnect.com/registration/activityitemv2/52216"}],
   how:"Online tickets are adult admission. Pick the date, tap Next/Register, then Add Tickets. No account needed, just the buyer's first and last name.",
   fine:["Youth and senior tickets aren't sold online. Buy them at the door.","Good only at StarCenter Northlake on the date bought. No refunds, credits or transfers.","The tournament runs Saturday and Sunday. Our pool plays Saturday, so the weekend pass only pays off if you'll be back for Sunday."]},
- notes:["Local, one-day tournament. No hotel or flights.","\u201cStarCenter NL\u201d on the schedule means the StarCenter in Northlake, confirmed by Coach Ray. This is not the team's usual practice facility.","Only the 3:00 PM start is posted. Later matches follow back to back, so times depend on how long each match runs."]}
+ notes:["Local, one-day tournament. No hotel or flights.","\u201cStarCenter NL\u201d on the schedule means the StarCenter in Northlake, confirmed by Coach Ray. This is not the team's usual practice facility.","Only the 3:00 PM start is posted. Later matches follow back to back, so times depend on how long each match runs."]},
+{id:"janclassic",short:"Jan Classic",sub:"Jan 9",name:"January Classic, NTR Bid Event",host:"Summit Tournaments",date:"Sat Jan 9 – Sun Jan 10, 2027",play:"Sat Jan 9 – Sun Jan 10",start:"2027-01-09T08:00",end:"2027-01-10T18:00",team:"TAV 18 Blue",venues:[{name:"DFW-area sites",addr:"Site not posted yet. Summit assigns sites with the pools.",tba:true}],site:{label:"January Classic website",url:"https://www.summittournaments.com/january-classic"},site2:{label:"Summit site addresses",url:"https://www.summittournaments.com/directions"},notes:["Local NTR bid event hosted by Summit Tournaments. No hotel or flights.","Summit spreads this event across DFW gyms and hasn't said which one 18s play at. The site comes with the pools on V-Star close to the event. Frisco Fieldhouse is one of the sites. The Summit site addresses link lists every gym they use.","Spectator fees vary by site and are paid at the door."]},
+{id:"spring",short:"Spring Classic",sub:"Mar 6",name:"Nike Spring Classic",host:"Summit & TAV",date:"Sat Mar 6 – Sun Mar 7, 2027",play:"Sat Mar 6 – Sun Mar 7",start:"2027-03-06T08:00",end:"2027-03-07T18:00",team:"TAV 18 Blue",venues:[{name:"DFW-area sites",addr:"Site not posted yet. Summit assigns sites with the pools.",tba:true}],site:{label:"Nike Spring Classic website",url:"https://www.summittournaments.com/nike-spring-classic"},site2:{label:"Summit site addresses",url:"https://www.summittournaments.com/directions"},notes:["Local tournament hosted by Summit and TAV. No hotel or flights.","Summit and TAV spread this across DFW gyms and haven't said which one 18s play at. The site comes with the pools on V-Star close to the event. The Summit site addresses link lists every gym they use.","Spectator fees vary by site and are paid at the door."]},
+{id:"regionals",short:"Regionals",sub:"Mar 20",name:"2027 North Texas 18's Regional Qualifier",host:"North Texas Region",date:"Sat Mar 20 – Sun Mar 21, 2027",play:"Sat Mar 20 – Sun Mar 21",start:"2027-03-20T08:00",end:"2027-03-21T18:00",team:"TAV 18 Blue",venues:[{name:"Plano-area site",addr:"Venue not posted yet. The region lists the event as Plano, DFW area.",tba:true}],site:{label:"Event page (V-Star)",url:"https://ntr.vstarvolleyball.com/Internet/event_info.php?Tournament_ID=1217"},site2:{label:"NTR results (V-Star)",url:"https://ntr.vstarvolleyball.com/Internet/results.php"},notes:["The North Texas Region's own 18s regional qualifier. Local, so no hotel or flights.","NTR lists it as Plano. The venue, pools and start times aren't posted yet.","Spectator admission isn't posted yet."]},
+{id:"challenge",short:"Nike Challenge",sub:"Apr 10",name:"Nike Challenge",host:"TAV",date:"Sat Apr 10 – Sun Apr 11, 2027",play:"Sat Apr 10 – Sun Apr 11",start:"2027-04-10T08:00",end:"2027-04-11T18:00",team:"TAV 18 Blue",venues:[{name:"StarCenter Farmers Branch (RYSE Energy StarCenter)",addr:"2400 Pike St, Farmers Branch, TX 75234",tag:"Listed site"},{name:"StarCenter Northlake",addr:"13850 Chadwick Pkwy, Northlake, TX 76262",tag:"Also used"}],site:{label:"TAV website",url:"http://www.tavvolleyball.com"},site2:{label:"Event page (V-Star)",url:"https://ntr.vstarvolleyball.com/Internet/event_info.php?Tournament_ID=1484"},notes:["TAV's own tournament. Local, so no hotel or flights.","V-Star lists StarCenter Farmers Branch, StarCenter Northlake and nearby sites. Which site 18s play at, plus pools and start times, gets posted closer to the event.","Spectator admission isn't posted yet."]}
 ];
 const DL=[
 ["2026-12-15T14:00","austin","Last day to book, change or cancel for free through ITS (2:00 PM CST)."],
@@ -295,7 +299,7 @@ document.addEventListener("keydown",e=>{const b=e.target.closest&&e.target.close
  const all=[...b.parentNode.children],i=all.indexOf(b),n=all[(i+(e.key==="ArrowRight"?1:all.length-1))%all.length];n.focus();n.click()});
 
 /* tabs */
-const tabs=[{id:"overview",label:"Overview"}].concat(EX.map(e=>({id:e.id,label:e.short,sub:e.sub})),T.map(t=>({id:t.id,label:t.short,sub:t.play.split(" – ")[0].replace(/^\w+ /,"")})));
+const tabs=[{id:"overview",label:"Overview"}].concat([...EX.map(e=>({id:e.id,label:e.short,sub:e.sub,at:e.start})),...T.map(t=>({id:t.id,label:t.short,sub:t.play.split(" – ")[0].replace(/^\w+ /,""),at:t.start}))].sort((a,b)=>a.at<b.at?-1:1));
 $("#tabs").innerHTML=tabs.map(t=>`<a href="#${t.id}" role="tab" id="tab-${t.id}" aria-controls="v-${t.id}">${t.label}${t.sub?` <small>${t.sub}</small>`:""}</a>`).join("");
 
 /* overview */
@@ -341,7 +345,23 @@ $("#tripViews").innerHTML=T.map(t=>{
   </div></section>`}).join("");
 
 /* extra local event views */
+const exSimple=e=>{const d=days(e.start),past=new Date(e.end)<now,live=new Date(e.start)<=now&&!past;
+ const vn=e.venues.map((v,i)=>`<div style="${i?"border-top:1px dashed var(--line);margin-top:14px;padding-top:14px":""}">${v.tag?`<div class="lbl">${v.tag}</div>`:""}<b>${v.name}</b><br><span style="color:var(--mute)">${v.addr}</span>
+   ${v.tba?"":`<div class="btns"><a class="btn pri" href="${map(v.name+", "+v.addr)}">${pin}Google Maps</a><a class="btn" href="${dir("Coppell, TX",v.addr)}">${arrow}Directions from home</a></div>`}</div>`).join("");
+ return `<section class="view band" id="v-${e.id}" role="tabpanel" hidden><div class="wrap">
+  <div class="pass"><div class="main"><div class="lbl">${e.host} · Local tournament</div><h3>${e.name}</h3>
+   <div class="route"><span class="code">Home</span><span class="line"></span><span class="code">Local</span></div>
+   <div class="kv"><div><span>Dates</span><b>${e.play}</b></div><div><span>Team</span><b>${e.team}</b></div><div><span>Venue</span><b>${e.venues[0].tba?"TBA":e.venues[0].name}</b></div></div>
+  </div><div class="stub"><div class="big">${past?"Done":live?"Now":d<=0?"Today":d}</div><small>${past?"Tournament complete":live?"Playing now":d===1?"day to go":"days to go"}</small></div></div>
+  ${SUB(e,{sched:`<div class="grid">${schedFall(e)}</div>`,tix:e.tickets?TIX(e.tickets).replace('style="margin-top:12px"',''):tixFall(e),
+   trip:`${e.notes.map(n=>`<div class="note">${n}</div>`).join("")}
+  <div class="grid" style="margin-top:12px">
+   <div class="card"><h3>Venue</h3>${vn}</div>
+   <div class="card"><h3>Tournament</h3><p style="margin:0">${e.name}</p><p class="fine" style="margin-top:6px">${e.date}</p>${siteBtns(e)}</div>
+  </div>`})}
+  </div></section>`};
 $("#tripViews").insertAdjacentHTML("beforeend",EX.map(e=>{
+ if(!e.teams)return exSimple(e);
  const nm=n=>e.teams[n-1];
  const rows=e.order.map(([a,b,r],i)=>{const play=a===e.me||b===e.me,ref=r===e.me;
   const opp=play?nm(a===e.me?b:a):"";
@@ -369,7 +389,7 @@ $("#tripViews").insertAdjacentHTML("beforeend",EX.map(e=>{
   </div>`})}
   </div></section>`}).join(""));
 {const up=EX.filter(e=>new Date(e.end)>now&&days(e.start)<=7);
- $("#weekend").innerHTML=up.map(e=>{const d=days(e.start);return `<a class="weekend" href="#${e.id}"><small>${d<=0?"Today":d===1?"Tomorrow":"In "+d+" days"} · ${e.date}</small><div class="big">${e.name}</div><small>${e.team} · ${e.pool}, ${e.court} · first match ${e.first}</small></a>`}).join("")}
+ $("#weekend").innerHTML=up.map(e=>{const d=days(e.start);return `<a class="weekend" href="#${e.id}"><small>${d<=0?"Today":d===1?"Tomorrow":"In "+d+" days"} · ${e.date}</small><div class="big">${e.name}</div><small>${e.team} · ${e.pool?`${e.pool}, ${e.court} · first match ${e.first}`:e.venues[0].tba?"Site TBA":e.venues[0].name}</small></a>`}).join("")}
 
 /* routing */
 const ids=tabs.map(t=>t.id);
